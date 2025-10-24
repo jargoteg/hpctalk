@@ -9,11 +9,11 @@ import itertools
 import pickle
 
 # Define your parameters
-imaze_dims = [5,10,20]
-i_n_robot_modules_list = [1,5,25,50,100,200,300]
+imaze_dims = [5]
+i_n_robot_modules_list = [1,5]
 i_select_rules = ['min']
-i_mazesolver_modes = ['wall_follower','bfs','random']
-i_seeds = range(0, 20)
+i_mazesolver_modes = ['wall_follower']
+i_seeds = range(0, 2)
 
 comments = "global_uncord case, fixed implementation "
 
@@ -27,7 +27,7 @@ args_list = [(imaze_dim, i_n_robot_modules, i_select_rule, i_mazesolver_mode, i_
 
 # Template for the SLURM script
 slurm_template = """#!/bin/bash
-#SBATCH --job-name=t22025_newkg
+#SBATCH --job-name=test
 #SBATCH --time=23:50:00
 #SBATCH --mem=10G
 #SBATCH --output=output.%j.test.out
@@ -37,7 +37,7 @@ export SLURM_EXPORT_ENV=ALL
 module load Anaconda3/2022.05
 source activate crowd
 
-srun python ./../config_trial.py --maze_dim {0} --num_robots {1} --select_rule {2} --mazesolver_mode {3} --seed {4} --output v20250129results
+srun python ./../config_trial.py --maze_dim {0} --num_robots {1} --select_rule {2} --mazesolver_mode {3} --seed {4} --output v20251024_test
 """
 
 
