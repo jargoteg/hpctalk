@@ -140,7 +140,7 @@
     </div>
   </div>
 
-  <p class="lead">A renter-safe plan that solves three things at once: a <b>two-person office in the second bedroom</b> where neither video call fights window glare, a <b>clear breeze path</b> from the balcony straight through to the far windows so you lean on air movement instead of the AC bill, and <b>bedrooms you can make genuinely dark</b> using tension-mounted blackout — no anchors, no landlord conversation. The plan below is a representative PTY tower unit; <b>verify against your real floor plan and window orientation</b> before buying anything.</p>
+  <p class="lead">A renter-safe plan that solves three things at once: a <b>two-person office in the second bedroom</b> — with a sofa bed so it doubles as a guest room — where neither video call fights window glare, a <b>clear breeze path</b> from the balcony straight through to the far windows so you lean on air movement instead of the AC bill, and <b>bedrooms you can make genuinely dark</b> using tension-mounted blackout — no anchors, no landlord conversation. The plan below is a representative PTY tower unit; <b>verify against your real floor plan and window orientation</b> before buying anything.</p>
 
   <!-- ===================== FLOOR PLAN ===================== -->
   <section>
@@ -207,12 +207,12 @@
           <rect x="60" y="42" width="30" height="52" rx="4"/>
           <rect x="250" y="42" width="30" height="52" rx="4"/>
           <rect x="60" y="262" width="180" height="52" rx="5"/>
-          <!-- OFFICE desks -->
-          <rect x="55" y="352" width="195" height="52" rx="5"/>
-          <rect x="55" y="558" width="195" height="52" rx="5"/>
-          <rect x="270" y="430" width="52" height="150" rx="5"/>
-          <circle cx="150" cy="435" r="18"/>
-          <circle cx="150" cy="527" r="18"/>
+          <!-- OFFICE desks + sofa bed -->
+          <rect x="52" y="352" width="150" height="48" rx="5"/>
+          <rect x="52" y="562" width="150" height="48" rx="5"/>
+          <circle cx="125" cy="432" r="16"/>
+          <circle cx="125" cy="530" r="16"/>
+          <rect x="268" y="402" width="54" height="160" rx="8"/>
           <!-- LIVING / DINING -->
           <rect x="748" y="55" width="120" height="120" rx="8"/>
           <rect x="655" y="330" width="52" height="185" rx="7"/>
@@ -225,6 +225,11 @@
         <!-- balcony plants -->
         <g fill="var(--balcony-fill)" stroke="var(--z-balcony)" stroke-width="1.6">
           <circle cx="928" cy="80" r="17"/><circle cx="928" cy="130" r="14"/><circle cx="928" cy="580" r="16"/>
+        </g>
+
+        <!-- sofa-bed pull-out (guest mode) -->
+        <g fill="var(--work-fill)" stroke="var(--z-work)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".9">
+          <rect x="178" y="402" width="90" height="160" rx="8"/>
         </g>
 
         <!-- ===== AIRFLOW ===== -->
@@ -255,8 +260,8 @@
           <g text-anchor="middle">
             <text x="180" y="222" font-size="15" font-weight="700" fill="var(--z-sleep)">MASTER BEDROOM</text>
             <text x="180" y="240" font-size="10.5" fill="var(--muted)">sleep · blackout</text>
-            <text x="152" y="500" font-size="15" font-weight="700" fill="var(--z-work)">SHARED OFFICE</text>
-            <text x="152" y="518" font-size="10.5" fill="var(--muted)">2× WFH desk</text>
+            <text x="120" y="474" font-size="14" font-weight="700" fill="var(--z-work)">SHARED OFFICE</text>
+            <text x="120" y="491" font-size="10.5" fill="var(--muted)">2 desks + sofa bed</text>
             <text x="765" y="255" font-size="15" font-weight="700" fill="var(--z-live)">LIVING · DINING</text>
             <text x="765" y="273" font-size="10.5" fill="var(--muted)">lounge + eat-in</text>
           </g>
@@ -270,7 +275,8 @@
           <g fill="var(--muted)" font-size="9.5" text-anchor="middle">
             <text x="170" y="122">BED</text>
             <text x="150" y="382">DESK B</text><text x="150" y="588">DESK A</text>
-            <text x="296" y="508">SHELF</text>
+            <text x="296" y="484" transform="rotate(90 296 484)">SOFA BED</text>
+            <text x="223" y="486">GUEST BED</text>
             <text x="150" y="298">WARDROBE</text>
             <text x="808" y="118">DINING</text>
             <text x="681" y="425" transform="rotate(90 681 425)">SOFA</text>
@@ -299,13 +305,13 @@
 
       <div class="card" style="--zc:var(--z-work)">
         <h3>Shared office — the second bedroom</h3>
-        <span class="tag">2 desks · glare-free calls</span>
+        <span class="tag">2 desks · sofa bed · glare-free calls</span>
         <ul>
           <li><b>Both desks perpendicular to the window</b>, against opposite solid walls. Daylight hits each screen from the <b>side</b> — no wash-out, no silhouette.</li>
           <li>You sit facing the walls, <b>back-to-back with a gap</b>. Each camera looks at a wall, so you don't share a background or blind each other on calls.</li>
-          <li><b>Keep the window wall clear</b> — no desk against it. It's both your side-light and a breeze outlet.</li>
-          <li>A <b>low freestanding shelf</b> between/behind the desks divides the two workstations without blocking air.</li>
-          <li>Add a <b>rug + a soft panel or bookshelf</b> between you for call acoustics; two <b>clamp/task lamps</b> for the dark rainy-season afternoons.</li>
+          <li><b>Keep the window wall clear</b> — it's your side-light and a breeze outlet.</li>
+          <li><b>Sofa bed along the inner wall</b> folds out toward the center — the mid-room floor stays clear anyway, so it becomes the guest bed without moving a desk. Roll the chairs aside and it sleeps 1–2.</li>
+          <li>Give guests the <b>same no-drill blackout</b> as the bedrooms (this room has a window too), a couple of empty drawers, plus task lamps and a soft panel for call acoustics.</li>
         </ul>
       </div>
 
@@ -341,6 +347,10 @@
         </ul>
       </div>
 
+    </div>
+    <div class="callout" style="margin-top:16px">
+      <h3><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="var(--z-work)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M6 10V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>Guest mode — the office doubles as a spare room</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;max-width:74ch">By day it's two workstations; by night the <b style="color:var(--ink)">sofa bed</b> along the inner wall opens into the clear mid-room (dashed outline on the plan). Choose a <b style="color:var(--ink)">full/queen click-clack or a pull-out with a real mattress</b> if guests stay often, or a slimmer daybed-style sofa bed if the room is tight. Because it opens <b style="color:var(--ink)">away from the window</b>, both the blackout and the breeze outlet stay unblocked even with the bed out.</p>
     </div>
   </section>
 
@@ -402,13 +412,13 @@
     <div class="sec-head"><span class="sec-num">05</span><h2>Renter-safe shopping kit</h2></div>
     <div class="kit">
       <div class="card" style="--zc:var(--z-work)">
-        <h3>Office</h3><span class="tag">×2 setup</span>
+        <h3>Office / guest room</h3><span class="tag">×2 setup + sofa bed</span>
         <ul>
           <li>2× compact desks (~110–120 cm)</li>
           <li>2× ergonomic task chairs</li>
-          <li>1× low freestanding bookshelf (divider)</li>
+          <li><b>1× sofa bed</b> (click-clack or pull-out)</li>
           <li>2× clamp task lamps · cable trays</li>
-          <li>Acoustic panel or soft backdrop</li>
+          <li>Acoustic panel · guest bedding + blackout</li>
         </ul>
       </div>
       <div class="card" style="--zc:var(--z-sleep)">
