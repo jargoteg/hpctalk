@@ -1,0 +1,451 @@
+<title>Furniture Layout — 2BR Rental, San Francisco, Panama City</title>
+<style>
+  :root{
+    --paper:#F1F4F1; --card:#FBFCFB; --ink:#16211E; --muted:#5A6A64;
+    --line:#CBD4CE; --line-strong:#9FACA6;
+    --accent:#0E7C6B; --accent-soft:rgba(14,124,107,.10);
+    --wall:#1B2622;
+    --z-sleep:#5A63A6; --z-work:#128C86; --z-live:#C0872C; --z-wet:#7C8A85; --z-balcony:#3E9C74;
+    --air:#2E7FB4; --sun:#DE8A28;
+    --sleep-fill:rgba(90,99,166,.12); --work-fill:rgba(18,140,134,.13);
+    --live-fill:rgba(192,135,44,.12); --wet-fill:rgba(124,138,133,.14);
+    --balcony-fill:rgba(62,156,116,.16); --hall-fill:rgba(120,132,127,.07);
+    --furn:#FFFFFF; --furn-line:#7E8B85;
+    --shadow:0 1px 2px rgba(20,33,30,.06),0 6px 20px rgba(20,33,30,.05);
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --sans:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0D1412; --card:#131C19; --ink:#E6ECE9; --muted:#94A39D;
+      --line:#243029; --line-strong:#3A4841;
+      --accent:#39B79F; --accent-soft:rgba(57,183,159,.12);
+      --wall:#C6D2CC;
+      --z-sleep:#8B93D6; --z-work:#3FBBAF; --z-live:#E0AE5C; --z-wet:#9AA8A2; --z-balcony:#5CC495;
+      --air:#4FA3D6; --sun:#EBA53F;
+      --sleep-fill:rgba(139,147,214,.15); --work-fill:rgba(63,187,175,.16);
+      --live-fill:rgba(224,174,92,.14); --wet-fill:rgba(154,168,162,.12);
+      --balcony-fill:rgba(92,196,149,.16); --hall-fill:rgba(150,166,160,.06);
+      --furn:#1B2622; --furn-line:#4C5A53;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#F1F4F1; --card:#FBFCFB; --ink:#16211E; --muted:#5A6A64;
+    --line:#CBD4CE; --line-strong:#9FACA6; --accent:#0E7C6B; --accent-soft:rgba(14,124,107,.10);
+    --wall:#1B2622; --z-sleep:#5A63A6; --z-work:#128C86; --z-live:#C0872C; --z-wet:#7C8A85; --z-balcony:#3E9C74;
+    --air:#2E7FB4; --sun:#DE8A28; --sleep-fill:rgba(90,99,166,.12); --work-fill:rgba(18,140,134,.13);
+    --live-fill:rgba(192,135,44,.12); --wet-fill:rgba(124,138,133,.14); --balcony-fill:rgba(62,156,116,.16);
+    --hall-fill:rgba(120,132,127,.07); --furn:#FFFFFF; --furn-line:#7E8B85;
+    --shadow:0 1px 2px rgba(20,33,30,.06),0 6px 20px rgba(20,33,30,.05);
+  }
+  :root[data-theme="dark"]{
+    --paper:#0D1412; --card:#131C19; --ink:#E6ECE9; --muted:#94A39D; --line:#243029; --line-strong:#3A4841;
+    --accent:#39B79F; --accent-soft:rgba(57,183,159,.12); --wall:#C6D2CC; --z-sleep:#8B93D6; --z-work:#3FBBAF;
+    --z-live:#E0AE5C; --z-wet:#9AA8A2; --z-balcony:#5CC495; --air:#4FA3D6; --sun:#EBA53F;
+    --sleep-fill:rgba(139,147,214,.15); --work-fill:rgba(63,187,175,.16); --live-fill:rgba(224,174,92,.14);
+    --wet-fill:rgba(154,168,162,.12); --balcony-fill:rgba(92,196,149,.16); --hall-fill:rgba(150,166,160,.06);
+    --furn:#1B2622; --furn-line:#4C5A53; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:32px 32px; background-position:-1px -1px;
+  }
+  .sheet{max-width:1140px; margin:0 auto; padding:clamp(18px,4vw,44px) clamp(14px,4vw,32px) 72px;}
+
+  /* Title block */
+  .titleblock{
+    background:var(--card); border:1px solid var(--line-strong); border-radius:14px;
+    box-shadow:var(--shadow); overflow:hidden; margin-bottom:26px;
+  }
+  .tb-top{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; padding:22px clamp(18px,3vw,30px);}
+  .eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); margin:0 0 8px;}
+  h1{font-size:clamp(26px,4.4vw,40px); line-height:1.05; letter-spacing:-.02em; font-weight:800; margin:0; text-wrap:balance; max-width:15ch;}
+  .tb-meta{display:grid; grid-template-columns:auto auto; gap:2px 26px; font-family:var(--mono); font-size:11.5px; color:var(--muted); text-align:right;}
+  .tb-meta b{color:var(--ink); font-weight:600;}
+  .tb-strip{display:flex; flex-wrap:wrap; border-top:1px solid var(--line);}
+  .tb-strip>div{flex:1 1 160px; padding:12px 18px; border-right:1px solid var(--line);}
+  .tb-strip>div:last-child{border-right:none;}
+  .tb-strip .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:2px;}
+  .tb-strip .v{font-size:13.5px; font-weight:600;}
+
+  .lead{font-size:16px; color:var(--muted); max-width:70ch; margin:0 0 30px;}
+  .lead b{color:var(--ink); font-weight:600;}
+
+  section{margin:0 0 34px;}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 16px;}
+  .sec-num{font-family:var(--mono); font-size:12px; color:var(--accent); font-weight:600;}
+  h2{font-size:clamp(18px,2.6vw,23px); letter-spacing:-.01em; font-weight:750; margin:0; text-wrap:balance;}
+
+  /* Plan */
+  .plan-wrap{background:var(--card); border:1px solid var(--line-strong); border-radius:14px; box-shadow:var(--shadow); padding:clamp(10px,2vw,18px); overflow-x:auto;}
+  .plan-wrap svg{display:block; width:100%; height:auto; min-width:640px;}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 18px; padding:14px 6px 4px; font-family:var(--mono); font-size:11.5px; color:var(--muted);}
+  .legend span{display:inline-flex; align-items:center; gap:7px;}
+  .sw{width:13px; height:13px; border-radius:3px; border:1px solid var(--line-strong);}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:16px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; box-shadow:var(--shadow); position:relative;}
+  .card::before{content:""; position:absolute; left:0; top:16px; bottom:16px; width:3px; border-radius:3px; background:var(--zc,var(--accent));}
+  .card h3{margin:0 0 4px; font-size:15.5px; letter-spacing:-.01em; padding-left:12px;}
+  .card .tag{padding-left:12px; font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:12px;}
+  .card ul{margin:0; padding-left:29px;}
+  .card li{margin:6px 0; font-size:13.6px;}
+  .card li b{font-weight:650;}
+
+  .callout{border:1px solid var(--line-strong); border-radius:12px; padding:18px 20px; background:linear-gradient(0deg,var(--accent-soft),var(--accent-soft)),var(--card);}
+  .callout h3{margin:0 0 10px; font-size:15px; display:flex; align-items:center; gap:9px;}
+  .callout .glyph{width:22px; height:22px; flex:0 0 auto;}
+
+  .kit{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
+  .kit .card ul{padding-left:18px;}
+  .kit .card li{margin:5px 0; font-size:13.3px;}
+
+  table.spec{width:100%; border-collapse:collapse; font-size:13.4px; margin-top:2px;}
+  table.spec th,table.spec td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  table.spec th{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600;}
+  table.spec td:first-child{font-weight:650; white-space:nowrap;}
+  .spec-wrap{overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow);}
+
+  .foot{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted);}
+  .foot b{color:var(--ink);}
+  .pill{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; padding:2px 8px; border-radius:999px; border:1px solid var(--line-strong); color:var(--muted); margin:0 4px 4px 0;}
+</style>
+
+<div class="sheet">
+
+  <div class="titleblock">
+    <div class="tb-top">
+      <div>
+        <p class="eyebrow">Interior Layout · Schematic Plan</p>
+        <h1>Two Desks, One Breeze, Dark Bedrooms</h1>
+      </div>
+      <div class="tb-meta">
+        <span>Unit</span><span><b>2 BR · ~100 m²</b></span>
+        <span>Location</span><span><b>San Francisco, PTY</b></span>
+        <span>Climate</span><span><b>Tropical · 26–31°C</b></span>
+        <span>Tenure</span><span><b>Rental · no drilling</b></span>
+      </div>
+    </div>
+    <div class="tb-strip">
+      <div><span class="k">Program</span><span class="v">Shared home office</span></div>
+      <div><span class="k">Priority</span><span class="v">Cross-ventilation</span></div>
+      <div><span class="k">Bedrooms</span><span class="v">Blackout + solar control</span></div>
+      <div><span class="k">Scale</span><span class="v">Not to scale · schematic</span></div>
+    </div>
+  </div>
+
+  <p class="lead">A renter-safe plan that solves three things at once: a <b>two-person office in the second bedroom</b> where neither video call fights window glare, a <b>clear breeze path</b> from the balcony straight through to the far windows so you lean on air movement instead of the AC bill, and <b>bedrooms you can make genuinely dark</b> using tension-mounted blackout — no anchors, no landlord conversation. The plan below is a representative PTY tower unit; <b>verify against your real floor plan and window orientation</b> before buying anything.</p>
+
+  <!-- ===================== FLOOR PLAN ===================== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>The plan &amp; zoning</h2></div>
+    <div class="plan-wrap">
+      <svg viewBox="0 0 1000 660" role="img" aria-label="Schematic floor plan showing zoning and furniture placement">
+        <defs>
+          <marker id="air" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto">
+            <path d="M1,1 L8,4.5 L1,8 Z" fill="var(--air)"/>
+          </marker>
+        </defs>
+
+        <!-- room fills -->
+        <rect x="30" y="30" width="300" height="300" fill="var(--sleep-fill)"/>
+        <rect x="30" y="330" width="300" height="300" fill="var(--work-fill)"/>
+        <rect x="330" y="30" width="150" height="170" fill="var(--wet-fill)"/>
+        <rect x="480" y="30" width="160" height="240" fill="var(--hall-fill)"/>
+        <rect x="330" y="470" width="150" height="160" fill="var(--wet-fill)"/>
+        <rect x="330" y="200" width="310" height="270" fill="var(--hall-fill)"/>
+        <rect x="640" y="30" width="250" height="600" fill="var(--live-fill)"/>
+        <rect x="890" y="30" width="80" height="600" fill="var(--balcony-fill)"/>
+
+        <!-- outer wall -->
+        <rect x="30" y="30" width="940" height="600" fill="none" stroke="var(--wall)" stroke-width="7"/>
+
+        <!-- interior partitions -->
+        <g stroke="var(--wall)" stroke-width="3.5" fill="none" stroke-linecap="square">
+          <line x1="30" y1="330" x2="330" y2="330"/>
+          <line x1="330" y1="30" x2="330" y2="150"/>
+          <line x1="330" y1="200" x2="330" y2="470"/>
+          <line x1="330" y1="520" x2="330" y2="630"/>
+          <line x1="330" y1="200" x2="480" y2="200"/>
+          <line x1="480" y1="30" x2="480" y2="200"/>
+          <line x1="330" y1="470" x2="480" y2="470"/>
+          <line x1="640" y1="30" x2="640" y2="200"/>
+          <line x1="640" y1="270" x2="640" y2="630"/>
+          <line x1="890" y1="30" x2="890" y2="230"/>
+          <line x1="890" y1="430" x2="890" y2="630"/>
+        </g>
+
+        <!-- sliding glass door living<->balcony -->
+        <g stroke="var(--z-balcony)" stroke-width="3">
+          <line x1="890" y1="230" x2="890" y2="330"/>
+          <line x1="882" y1="330" x2="882" y2="430"/>
+        </g>
+
+        <!-- west windows (double line) -->
+        <g stroke="var(--air)" stroke-width="3">
+          <line x1="30" y1="95" x2="30" y2="205"/><line x1="37" y1="95" x2="37" y2="205"/>
+          <line x1="30" y1="410" x2="30" y2="545"/><line x1="37" y1="410" x2="37" y2="545"/>
+        </g>
+
+        <!-- door swings -->
+        <g stroke="var(--line-strong)" stroke-width="1.4" fill="none" opacity=".9">
+          <path d="M330,150 A50,50 0 0 1 380,200"/>
+          <path d="M330,520 A48,48 0 0 0 378,472"/>
+          <path d="M640,200 A46,46 0 0 1 640,246" transform="translate(0,0)"/>
+        </g>
+
+        <!-- ===== FURNITURE ===== -->
+        <g fill="var(--furn)" stroke="var(--furn-line)" stroke-width="1.6">
+          <!-- MASTER -->
+          <rect x="95" y="42" width="150" height="150" rx="7"/>
+          <rect x="60" y="42" width="30" height="52" rx="4"/>
+          <rect x="250" y="42" width="30" height="52" rx="4"/>
+          <rect x="60" y="262" width="180" height="52" rx="5"/>
+          <!-- OFFICE desks -->
+          <rect x="55" y="352" width="195" height="52" rx="5"/>
+          <rect x="55" y="558" width="195" height="52" rx="5"/>
+          <rect x="270" y="430" width="52" height="150" rx="5"/>
+          <circle cx="150" cy="435" r="18"/>
+          <circle cx="150" cy="527" r="18"/>
+          <!-- LIVING / DINING -->
+          <rect x="748" y="55" width="120" height="120" rx="8"/>
+          <rect x="655" y="330" width="52" height="185" rx="7"/>
+          <rect x="742" y="372" width="92" height="96" rx="8"/>
+          <rect x="650" y="545" width="45" height="70" rx="5"/>
+          <rect x="820" y="360" width="52" height="120" rx="7"/>
+          <!-- BALCONY -->
+          <rect x="905" y="480" width="50" height="50" rx="5"/>
+        </g>
+        <!-- balcony plants -->
+        <g fill="var(--balcony-fill)" stroke="var(--z-balcony)" stroke-width="1.6">
+          <circle cx="928" cy="80" r="17"/><circle cx="928" cy="130" r="14"/><circle cx="928" cy="580" r="16"/>
+        </g>
+
+        <!-- ===== AIRFLOW ===== -->
+        <g fill="none" stroke="var(--air)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".92">
+          <path d="M905,300 C 760,300 700,250 660,235 C 560,205 470,235 400,235 C 260,235 180,180 60,150" marker-end="url(#air)"/>
+          <path d="M905,370 C 780,380 720,430 660,440 C 540,460 460,470 400,480 C 250,500 170,540 60,500" marker-end="url(#air)"/>
+        </g>
+
+        <!-- SUN -->
+        <g transform="translate(-6,66)">
+          <circle cx="10" cy="0" r="13" fill="var(--sun)"/>
+          <g stroke="var(--sun)" stroke-width="2.4" stroke-linecap="round">
+            <line x1="10" y1="-22" x2="10" y2="-30"/><line x1="10" y1="22" x2="10" y2="30"/>
+            <line x1="-12" y1="-16" x2="-18" y2="-22"/><line x1="-12" y1="16" x2="-18" y2="22"/>
+            <line x1="32" y1="0" x2="40" y2="0"/>
+          </g>
+        </g>
+
+        <!-- north arrow -->
+        <g transform="translate(946,596)" font-family="var(--mono)">
+          <circle r="20" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <path d="M0,-13 L5,6 L0,1 L-5,6 Z" fill="var(--ink)"/>
+          <text x="0" y="-24" font-size="11" fill="var(--muted)" text-anchor="middle">N</text>
+        </g>
+
+        <!-- room labels -->
+        <g font-family="var(--mono)" fill="var(--ink)">
+          <g text-anchor="middle">
+            <text x="180" y="222" font-size="15" font-weight="700" fill="var(--z-sleep)">MASTER BEDROOM</text>
+            <text x="180" y="240" font-size="10.5" fill="var(--muted)">sleep · blackout</text>
+            <text x="152" y="500" font-size="15" font-weight="700" fill="var(--z-work)">SHARED OFFICE</text>
+            <text x="152" y="518" font-size="10.5" fill="var(--muted)">2× WFH desk</text>
+            <text x="765" y="255" font-size="15" font-weight="700" fill="var(--z-live)">LIVING · DINING</text>
+            <text x="765" y="273" font-size="10.5" fill="var(--muted)">lounge + eat-in</text>
+          </g>
+          <g fill="var(--muted)" font-size="10">
+            <text x="405" y="120" text-anchor="middle">ENSUITE</text>
+            <text x="560" y="150" text-anchor="middle">KITCHEN</text>
+            <text x="405" y="555" text-anchor="middle">BATH 2</text>
+            <text x="485" y="340" text-anchor="middle">HALL · ENTRY</text>
+            <text x="930" y="320" text-anchor="middle" transform="rotate(90 930 320)" fill="var(--z-balcony)" font-weight="700">BALCONY</text>
+          </g>
+          <g fill="var(--muted)" font-size="9.5" text-anchor="middle">
+            <text x="170" y="122">BED</text>
+            <text x="150" y="382">DESK B</text><text x="150" y="588">DESK A</text>
+            <text x="296" y="508">SHELF</text>
+            <text x="150" y="298">WARDROBE</text>
+            <text x="808" y="118">DINING</text>
+            <text x="681" y="425" transform="rotate(90 681 425)">SOFA</text>
+            <text x="788" y="424">RUG</text>
+          </g>
+          <text x="60" y="52" font-size="10.5" fill="var(--air)" font-weight="700">↓ BREEZE OUT</text>
+          <text x="700" y="305" font-size="10.5" fill="var(--air)" font-weight="700">BREEZE IN ↑</text>
+          <text x="8" y="120" font-size="9.5" fill="var(--sun)" transform="rotate(-90 8 120)" text-anchor="middle">PM SUN / HEAT</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--sleep-fill);border-color:var(--z-sleep)"></i>Sleep zone</span>
+        <span><i class="sw" style="background:var(--work-fill);border-color:var(--z-work)"></i>Work zone</span>
+        <span><i class="sw" style="background:var(--live-fill);border-color:var(--z-live)"></i>Live zone</span>
+        <span><i class="sw" style="background:var(--balcony-fill);border-color:var(--z-balcony)"></i>Balcony / outdoor</span>
+        <span><i class="sw" style="background:var(--wet-fill);border-color:var(--z-wet)"></i>Wet / service</span>
+        <span><i class="sw" style="background:transparent;border-color:var(--air)"></i>Prevailing breeze path</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ZONES ===================== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Zone by zone</h2></div>
+    <div class="grid">
+
+      <div class="card" style="--zc:var(--z-work)">
+        <h3>Shared office — the second bedroom</h3>
+        <span class="tag">2 desks · glare-free calls</span>
+        <ul>
+          <li><b>Both desks perpendicular to the window</b>, against opposite solid walls. Daylight hits each screen from the <b>side</b> — no wash-out, no silhouette.</li>
+          <li>You sit facing the walls, <b>back-to-back with a gap</b>. Each camera looks at a wall, so you don't share a background or blind each other on calls.</li>
+          <li><b>Keep the window wall clear</b> — no desk against it. It's both your side-light and a breeze outlet.</li>
+          <li>A <b>low freestanding shelf</b> between/behind the desks divides the two workstations without blocking air.</li>
+          <li>Add a <b>rug + a soft panel or bookshelf</b> between you for call acoustics; two <b>clamp/task lamps</b> for the dark rainy-season afternoons.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="--zc:var(--z-sleep)">
+        <h3>Master bedroom</h3>
+        <span class="tag">sleep · blackout · cool</span>
+        <ul>
+          <li><b>Bed head against the interior wall</b>, not under the window — keeps the glass free for airflow and blackout, and off the hot west wall.</li>
+          <li><b>Freestanding wardrobe on a solid interior wall</b> (no drilling). Never park a tall piece across a window — it kills both light control options and the breeze.</li>
+          <li>Leave a <b>~60 cm air gap</b> on at least one side of the bed so night air can move across you.</li>
+          <li>Blackout + solar strategy in section 04 — this is the hot, bright face of the unit.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="--zc:var(--z-live)">
+        <h3>Living &amp; dining</h3>
+        <span class="tag">lounge + eat-in · the breeze inlet</span>
+        <ul>
+          <li><b>Keep the sliding-door lane open.</b> Float the sofa a bit off the balcony glass; nothing tall between the door and the hall or you choke the inlet.</li>
+          <li><b>Low, breathable pieces</b> — legs-up sofa, cane/rattan, an open media console — let air pass over and under.</li>
+          <li><b>Dining near the kitchen</b>, lounge toward the balcony view. A washable flat-weave rug (not a thick shag) grounds it without trapping humidity.</li>
+          <li>Put the TV on a <b>side wall, not facing the balcony</b>, to dodge afternoon glare.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="--zc:var(--z-balcony)">
+        <h3>Balcony</h3>
+        <span class="tag">shade · plants · air intake</span>
+        <ul>
+          <li><b>Plants along the rail, edges only</b> — greenery shades and cools incoming air, but keep the middle of the opening clear so the breeze gets in.</li>
+          <li>A folding bistro set that stows flat keeps the inlet unobstructed on still days.</li>
+          <li>An <b>outdoor rug + shade cloth / bamboo screen</b> (zip-tied, renter-safe) tames sun without any fixings in the wall.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== VENTILATION ===================== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Cross-ventilation strategy</h2></div>
+    <div class="callout">
+      <h3><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="var(--air)" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/></svg>The one rule: give air an in and an out on different walls, and don't stand furniture in the lane.</h3>
+      <p style="margin:0 0 4px;color:var(--muted);font-size:14px;max-width:72ch">The plan pairs the <b style="color:var(--ink)">balcony sliding door (inlet)</b> with the <b style="color:var(--ink)">west bedroom windows (outlet)</b> so a single path runs the depth of the apartment. Everything else is about keeping that path open.</p>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card" style="--zc:var(--air)">
+        <h3>Keep the path open</h3><span class="tag">layout moves</span>
+        <ul>
+          <li><b>Prop internal doors open</b> with door stops/hold-backs — the breeze dies the moment the office or bedroom door shuts.</li>
+          <li><b>No tall furniture across the lane</b> (balcony → hall → bedroom windows). Tall pieces go on the perpendicular solid walls.</li>
+          <li>Choose <b>leggy, open furniture</b> so air flows under and through rather than piling up against solid bases.</li>
+        </ul>
+      </div>
+      <div class="card" style="--zc:var(--air)">
+        <h3>Boost it (renter-safe)</h3><span class="tag">no fixings</span>
+        <ul>
+          <li>If ceiling fans exist, run them; if not, a <b>quiet tower/pedestal fan placed in the path</b> pulls balcony air deeper in.</li>
+          <li><b>Night flush:</b> open up in the cool early hours to purge the day's heat, close and shade before the noon sun.</li>
+          <li>A <b>dehumidifier</b> beats over-cooling in PTY humidity — comfort without freezing the AC bill.</li>
+        </ul>
+      </div>
+      <div class="card" style="--zc:var(--sun)">
+        <h3>Beat the heat load</h3><span class="tag">solar</span>
+        <ul>
+          <li>The <b>west face bakes in the afternoon.</b> Blackout curtains double as heat shields; add <b>static-cling / removable solar film</b> (peel-off, deposit-safe) on the worst glass.</li>
+          <li>Balcony <b>shade cloth or bamboo blinds</b> cut heat before it reaches the glass.</li>
+          <li>Light, reflective soft furnishings on the sunny side; save dark, heavy fabrics for shaded rooms.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLACKOUT ===================== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Blackout bedrooms — zero drilling</h2></div>
+    <div class="spec-wrap">
+      <table class="spec">
+        <thead><tr><th>Method</th><th>How it mounts (renter-safe)</th><th>Kills light because…</th></tr></thead>
+        <tbody>
+          <tr><td>Tension rod + blackout curtains</td><td>Spring rod wedged <b>inside the window recess</b> — zero holes</td><td>Blocks the pane; go floor-length + extra-wide for overlap</td></tr>
+          <tr><td>Second rod, wrap-around</td><td>A rod on <b>Command hooks</b> just outside the recess</td><td>Curtain returns to the wall and seals the <b>side light gaps</b> — the part most blackouts miss</td></tr>
+          <tr><td>No-drill blackout cellular shade</td><td><b>Tension / clamp brackets</b> in the recess, no screws</td><td>Honeycomb cell also insulates against heat</td></tr>
+          <tr><td>Portable "travel" blackout blind</td><td><b>Suction cups or velcro tabs</b> straight onto the glass/frame</td><td>Total seal for a nursery-dark result; great backup layer</td></tr>
+          <tr><td>Side channels</td><td><b>Adhesive-back velcro strips</b> down the frame edges</td><td>Grabs the curtain edge so light can't leak around the sides</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin:12px 2px 0;max-width:74ch">Darkness fails at the <b style="color:var(--ink)">edges, not the middle</b> — spend the effort on side and top gaps. Layer a <b style="color:var(--ink)">recess blackout (heat + bulk light)</b> under a <b style="color:var(--ink)">wrap-around curtain (edge seal)</b> and you get a genuinely dark room while every fixing stays removable at move-out.</p>
+  </section>
+
+  <!-- ===================== KIT ===================== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Renter-safe shopping kit</h2></div>
+    <div class="kit">
+      <div class="card" style="--zc:var(--z-work)">
+        <h3>Office</h3><span class="tag">×2 setup</span>
+        <ul>
+          <li>2× compact desks (~110–120 cm)</li>
+          <li>2× ergonomic task chairs</li>
+          <li>1× low freestanding bookshelf (divider)</li>
+          <li>2× clamp task lamps · cable trays</li>
+          <li>Acoustic panel or soft backdrop</li>
+        </ul>
+      </div>
+      <div class="card" style="--zc:var(--z-sleep)">
+        <h3>Bedrooms</h3><span class="tag">dark + cool</span>
+        <ul>
+          <li>Tension rods + blackout curtains (×2 rooms)</li>
+          <li>Command hooks for wrap-around rod</li>
+          <li>Adhesive velcro side channels</li>
+          <li>Freestanding wardrobe</li>
+          <li>Removable/static solar film for west glass</li>
+        </ul>
+      </div>
+      <div class="card" style="--zc:var(--air)">
+        <h3>Air &amp; comfort</h3><span class="tag">no fixings</span>
+        <ul>
+          <li>1–2 quiet tower/pedestal fans</li>
+          <li>Door stops / hold-backs</li>
+          <li>Compact dehumidifier</li>
+          <li>Bamboo blind / shade cloth (zip-tie)</li>
+        </ul>
+      </div>
+      <div class="card" style="--zc:var(--z-live)">
+        <h3>Living &amp; floor</h3><span class="tag">breathable</span>
+        <ul>
+          <li>Legs-up sofa · cane/rattan accents</li>
+          <li>Open media console (side wall)</li>
+          <li>Flat-weave washable rugs</li>
+          <li>Felt floor pads (protect + slide, no marks)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <p style="margin:0 0 10px"><b>Before you buy:</b> confirm which way the windows actually face and where the doors/sliders sit — that decides the true inlet/outlet and which room takes the afternoon sun. This plan assumes bedrooms on the west (hot) side and living/balcony opposite; mirror it if yours is reversed.</p>
+    <span class="pill">no drilling</span><span class="pill">tension + command + velcro</span><span class="pill">freestanding only</span><span class="pill">peel-off solar film</span><span class="pill">schematic — verify on site</span>
+    <p style="margin:14px 0 0;font-size:12px">Prepared 2026-07-27 · San Francisco, Panama City · schematic interior layout, not to scale.</p>
+  </div>
+
+</div>
